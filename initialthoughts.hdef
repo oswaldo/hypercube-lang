@@ -1,0 +1,60 @@
+//each line is an instruction
+//line comments are prefixed with //
+
+//empty lines are ignored
+
+    //empty characters are ignored and indentation is for user convenience but not relevant to the language
+
+/*
+Multi line comments use the slash asterisk syntax
+*/
+
+//instructions can be saved in a .hdef Hypercube definition file
+
+//if a file is mentioned in a file, its content is inlined
+somefile.hdef
+
+//all instructions are expect to pass it’s output to the next instruction, so no variable naming and referencing is required
+
+//variable naming is possible if a result is needed in parallel by adding a word after the instruction
+
+//keywords cannot be used as names. everything else is fair game
+
+//there is no exception throwing. or something could be done or couldn’t, so the output is the same as the input but there is a warning if the instruction couldn’t be run.
+
+//a jdbc string establishes a jdbc datasource
+jdbc://…
+
+//if no name is given, implicitly it will be called jdbc1, incrementing for each unnamed declaration
+
+//but we can have named like:
+jdbc://… otherConnection
+
+//instruction `from` takes a table from the last declared jdbc and creates a datasource1 if unnamed
+from person
+
+//if we want from a named connection we can use the @ sign creating a datasource2
+from person@jdbc1
+
+//or we can name the datasource like
+from person@otherConnection otherDatasource
+
+//before running, we can check if the output of a instruction is used or not, creating a simplified version of the instructions that will run only what is necessary
+
+//each instruction has a string representation, so even if the script only contains a jdbc declaration, the output is information about the connection, if it succeeded to be established
+//the string representation of a comment is the comment content
+//the string representation of the from is information about the table, if it exists or not
+
+//a line with a previously defined name, switches the focus of whatever instruction that comes afterwards to that particular instance
+datasource1
+
+//we can start the declaration of hypercube1 with this
+hypercube
+//we can create a measurement over a column (and named after it) in the datasource in focus like this:
+measurement age
+//or we can give it a name
+measurement height h
+//the string representation of the measurement is details about it, what columns with what alias from which datasource, from which jdbc
+
+//measurements are grouped, so as the simplest query example if the definition would end here, listing the first 10 height measurements found if the instructions would end here, we just need to do this:
+measurements.h
